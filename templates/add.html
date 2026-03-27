@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Додати станцію</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Додати станцію</h2>
+        <form method="post" action="/add">
+            <input type="text" name="name" placeholder="Назва">
+            <input type="text" name="location" placeholder="Локація">
+            <input type="text" name="capacity_mw" placeholder="Потужність">
+            <input type="text" name="output_mw" placeholder="Вихід">
+            <button type="submit">Додати</button>
+        </form>
+        <a href="/">Назад</a>
+    </div>
+
+</body>
+
+</html>

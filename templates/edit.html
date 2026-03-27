@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Редагувати</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Редагувати</h2>
+        <form method="post" action="/edit">
+            <input type="hidden" name="id" value="{{.ID}}">
+            <input type="text" name="name" value="{{.Name}}">
+            <input type="text" name="location" value="{{.Location}}">
+            <input type="text" name="capacity_mw" value="{{.CapacityMW}}">
+            <input type="text" name="output_mw" value="{{.OutputMW}}">
+            <button type="submit">Зберегти</button>
+        </form>
+        <a href="/">Назад</a>
+    </div>
+
+</body>
+
+</html>

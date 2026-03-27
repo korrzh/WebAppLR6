@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Геотермальні електростанції</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        input,
+        button {
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        a {
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #4CAF50;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .actions a {
+            margin: 0 5px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="top-bar">
+            <h1>Геотермальні електростанції</h1>
+            <a href="/add"><button>+ Додати</button></a>
+        </div>
+
+        <div class="card">
+            <form method="get" action="/">
+                <label>Фільтр за локацією:</label><br>
+                <input type="text" name="location" value="{{.Filter}}">
+                <button type="submit">Фільтрувати</button>
+                <a href="/">Скинути</a>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3>📊 Статистика</h3>
+            <p><b>Середня потужність:</b> {{.AvgCapacity}} MW</p>
+            <p><b>Максимальна потужність:</b> {{.MaxCapacity}} MW</p>
+            <p><b>ТОП станція:</b> {{.TopPlant.Name}} ({{.TopPlant.CapacityMW}} MW)</p>
+        </div>
+
+        <div class="card">
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Назва</th>
+                    <th>Локація</th>
+                    <th>Потужність</th>
+                    <th>Статус</th>
+                    <th>Вихід</th>
+                    <th>Дії</th>
+                </tr>
+                {{range .Plants}}
+                <tr>
+                    <td>{{.ID}}</td>
+                    <td>{{.Name}}</td>
+                    <td>{{.Location}}</td>
+                    <td>{{.CapacityMW}}</td>
+                    <td>
+                        {{if gt .OutputMW (mul .CapacityMW 0.8)}}
+                        🟢 Ефективна
+                        {{else}}
+                        🔴 Низька ефективність
+                        {{end}}
+                    </td>
+                    <td>{{.OutputMW}}</td>
+                    <td class="actions">
+                        <a href="/edit?id={{.ID}}">✏️</a>
+                        <a href="/delete?id={{.ID}}">🗑️</a>
+                    </td>
+                </tr>
+                {{end}}
+            </table>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
